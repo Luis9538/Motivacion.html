@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivación con Corazones</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(270deg, #ff9a9e, #fad0c4, #a1c4fd, #c2e9fb);
+    background-size: 800% 800%;
+    animation: fondo 12s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+    padding: 0 15px;
+  }
+  @keyframes fondo {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  .frase {
+    font-size: 1.6rem;
+    margin-bottom: 2rem;
+    min-height: 80px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.5s ease;
+    max-width: 600px;
+  }
+  .mostrar {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 30px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    position: relative;
+    overflow: hidden;
+  }
+  button:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+  .emoji {
+    position: absolute;
+    animation: flotar 4s linear forwards;
+    pointer-events: none;
+  }
+  @keyframes flotar {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frase mostrar" id="frase">
+  Hoy es un buen día para sonreír 😊
+</div>
+
+<button onclick="cambiarFrase()">💖 Dame otra</button>
+
+<script>
+const frases = [
+  "Hoy es un buen día para sonreír 😊",
+  "Eres más fuerte de lo que crees 💪",
+  "Tu luz puede iluminar el mundo ✨",
+  "Sigue adelante, lo mejor está por venir 🌈",
+  "Cada paso cuenta, no te detengas 🚀",
+  "No olvides que eres increíble 💜",
+  "Incluso las estrellas necesitan la oscuridad para brillar 🌟"
+];
+
+const fraseEl = document.getElementById('frase');
+
+function cambiarFrase() {
+  fraseEl.classList.remove('mostrar');
+  setTimeout(() => {
+    const aleatoria = frases[Math.floor(Math.random() * frases.length)];
+    fraseEl.textContent = aleatoria;
+    fraseEl.classList.add('mostrar');
+    lanzarEmojis();
+  }, 300);
+}
+
+function lanzarEmojis() {
+  const emojis = ["💖", "🌟", "✨", "💫", "💜"];
+  for (let i = 0; i < 6; i++) {
+    const emoji = document.createElement("div");
+    emoji.classList.add("emoji");
+    emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.top = "80%";
+    emoji.style.fontSize = (Math.random() * 20 + 20) + "px";
+    document.body.appendChild(emoji);
+    setTimeout(() => emoji.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
